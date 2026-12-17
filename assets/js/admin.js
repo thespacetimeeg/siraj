@@ -183,7 +183,7 @@
       html += '<div class="banner">' + U.ic('alert') + '<p>مرفوض' + (o.decision && o.decision.reason ? ': ' + U.esc(o.decision.reason) : '') + '</p></div>' +
         '<button class="btn ghost" id="approve">رجّع الطلب للمراجعة</button>';
     } else {
-      html += '<div class="sechead"><h2 class="h2">جدول الأقساط</h2><span class="tiny muted">اتدفع ' + U.egp(st.paid) + ' من ' + U.egp(st.payable) + '</span></div>' +
+      html += '<div class="sechead"><h2 class="h2">جدول الأقساط</h2><span class="tiny muted">اتدفع ' + U.egp(st.paid) + ' / ' + U.egp(st.payable) + '</span></div>' +
         '<div class="card pad"><table class="tbl"><thead><tr><th>#</th><th>الاستحقاق</th><th>المبلغ</th><th>الحالة</th><th></th></tr></thead><tbody>' +
         o.installments.map(function (it) {
           var late = isLate(it);
