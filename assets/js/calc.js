@@ -11,8 +11,17 @@
      القسط الشهري       = المطلوب تقسيطه ÷ عدد الشهور (تقريب لتحت)
      القسط الأخير       = المطلوب تقسيطه − (القسط × (عدد الشهور − ١))  ← بيشيل فرق التقريب
      مجموع الأقساط + المقدم = إجمالي سعر البيع بالقرش */
+  /* مصدر واحد لنسب الربح: إعدادات المحل المحفوظة (شاشة الإعدادات بتكتب فيها).
+     وقت تجهيز البيانات التجريبية لسه مفيش قاعدة بيانات، فبنقرا من الملف الأساسي. */
+  function settings() {
+    if (w.DB && w.DB.ready && w.DB.ready()) {
+      try { return w.DB.settings(); } catch (e) { }
+    }
+    return S.SETTINGS;
+  }
+
   function plan(price, downPct, months) {
-    var st = S.SETTINGS;
+    var st = settings();
     var cash = Math.max(0, Math.round(+price || 0));
     var pct = Math.min(Math.max(+downPct || 0, 0), 90);
     var n = Math.max(1, Math.round(+months || 12));
@@ -116,6 +125,6 @@
     return 'القسط الأخير ' + U.egp(p.lastAmount);
   }
 
-  w.CALC = { plan: plan, schedule: schedule, orderStats: orderStats, incomeShare: incomeShare,
+  w.CALC = { settings: settings, plan: plan, schedule: schedule, orderStats: orderStats, incomeShare: incomeShare,
     lastNote: lastNote, verify: verify, verifyOrder: verifyOrder, checkLine: checkLine };
 })(window);

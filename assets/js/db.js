@@ -132,6 +132,7 @@
 
   var API = {
     get: get, save: save, load: load,
+    ready: function () { return !!db; },
     settings: function () { return get().settings; },
     products: function () { return get().products; },
     product: function (id) { return get().products.filter(function (p) { return p.id === id; })[0]; },

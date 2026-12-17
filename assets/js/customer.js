@@ -188,7 +188,7 @@
         '<div class="wide"><span>القسط الشهري</span><b>' + U.egp(pl.monthly) + '</b></div>' +
         '<div><span>المقدم</span><b>' + U.egp(pl.down) + '</b></div>' +
         '<div><span>المطلوب تقسيطه</span><b>' + U.egp(pl.payable) + '</b></div>' +
-        '<div><span>ربح البيع (مرابحة)</span><b>' + U.egp(pl.profit) + '</b></div>' +
+        '<div><span>ربح البيع (مرابحة ' + U.ar(pl.rate) + '٪)</span><b>' + U.egp(pl.profit) + '</b></div>' +
         '<div><span>عدد الأقساط</span><b>' + U.ar(pl.months) + ' شهر</b></div>' +
         '<div class="wide"><span>إجمالي سعر البيع</span><b>' + U.egp(pl.total) + '</b></div>' +
         '</div>' +
@@ -279,9 +279,12 @@
       var pl = C.plan(p.price, calcState.downPct, calcState.months);
       return '<div class="card pad" style="margin-bottom:12px">' +
         '<div class="between"><div class="grow"><b class="b" style="font-size:13.5px">' + U.esc(p.name) + '</b>' +
-        '<div class="tiny muted">' + U.ar(pl.months) + ' شهر · مقدم ' + U.egp(pl.down) + '</div></div>' +
+        '<div class="tiny muted">' + U.ar(pl.months) + ' شهر · مقدم ' + U.egp(pl.down) + ' (' + U.ar(pl.downPct) + '٪) · ربح ' + U.ar(pl.rate) + '٪</div></div>' +
         '<div style="text-align:end"><b class="b" style="color:var(--deep);font-size:15px">' + U.egp(pl.monthly) + '</b>' +
-        '<div class="tiny muted">في الشهر</div></div></div></div>';
+        '<div class="tiny muted">في الشهر</div></div></div>' +
+        '<div class="summary" style="margin-top:8px"><div><dt>إجمالي سعر البيع</dt><b>' + U.egp(pl.total) + '</b></div>' +
+        '<div><dt>المطلوب تقسيطه</dt><b>' + U.egp(pl.payable) + '</b></div></div>' +
+        C.checkLine(pl) + '</div>';
     }
 
     function stepBar() {
