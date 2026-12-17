@@ -1,8 +1,8 @@
-/* سراج — قاعدة البيانات المحلية (localStorage) + تجهيز بيانات تجريبية */
+/* أولاد رحيل — قاعدة البيانات المحلية (localStorage) + تجهيز بيانات تجريبية */
 (function (w) {
   'use strict';
   var U = w.U, S = w.SIRAJ, C = w.CALC;
-  var KEY = 'siraj_db_v2';
+  var KEY = 'siraj_db_v3';
   var db = null;
 
   function uid(p) { return (p || 'id') + '-' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3); }
@@ -52,7 +52,7 @@
           address: '٧ شارع الجيش، الزقازيق', job: 'محاسب', employer: 'شركة النيل للتجارة', income: 12000 },
         guarantor: { name: 'سمير عبد الحميد', phone: '01123456789', relation: 'الأب', nid: '26504120103456' },
         docs: [{ kind: 'بطاقة (وش وضهر)', name: 'nid-front.jpg' }, { kind: 'إثبات دخل', name: 'salary-slip.pdf' }],
-        decision: { by: 'أ. إبراهيم (مدير)', at: m(4), reason: '' }
+        decision: { by: 'محمد جمال (مدير)', at: m(4), reason: '' }
       }),
       mkOrder({
         status: 'approved', createdAt: m(4), approvedAt: m(4), productId: 'p9', name: 'سجادة صالون تركي ٣×٤ متر',
@@ -61,7 +61,7 @@
           address: '١٢ شارع المديرية، الزقازيق', job: 'مدرسة', employer: 'مدرسة الزقازيق الإعدادية', income: 8500 },
         guarantor: { name: 'عبد الله حسن', phone: '01011223344', relation: 'الأخ', nid: '29505120104567' },
         docs: [{ kind: 'بطاقة (وش وضهر)', name: 'id.jpg' }, { kind: 'إيصال مرافق', name: 'electric.pdf' }],
-        decision: { by: 'أ. إبراهيم (مدير)', at: m(4), reason: '' }
+        decision: { by: 'محمد جمال (مدير)', at: m(4), reason: '' }
       }),
       mkOrder({
         status: 'approved', createdAt: day(3), approvedAt: day(3), productId: 'p7', name: 'موبايل سامسونج جالاكسي A56',
@@ -70,7 +70,7 @@
           address: '٩ شارع سعد زغلول، الزقازيق', job: 'صيدلانية', employer: 'صيدلية العزبي', income: 11000 },
         guarantor: { name: 'عبد الرحمن فؤاد', phone: '01233445566', relation: 'الأب', nid: '26807120101122' },
         docs: [{ kind: 'بطاقة (وش وضهر)', name: 'id.jpg' }, { kind: 'إثبات دخل', name: 'slip.pdf' }],
-        decision: { by: 'أ. إبراهيم (مدير)', at: day(3), reason: '' }
+        decision: { by: 'محمد جمال (مدير)', at: day(3), reason: '' }
       }),
       mkOrder({
         status: 'review', createdAt: day(2), productId: 'p2', name: 'غسالة فوق أوتوماتيك ١٢ كيلو',
@@ -90,12 +90,12 @@
       }),
       mkOrder({
         status: 'rejected', createdAt: day(10), productId: 'p12', name: 'طقم مفارش سرير قطن ساتان',
-        brand: 'سراج', art: 'bed', tone: 1, cat: 'bedding', price: 3950, downPct: 10, months: 6,
+        brand: 'أولاد رحيل', art: 'bed', tone: 1, cat: 'bedding', price: 3950, downPct: 10, months: 6,
         customer: { name: 'هدى مصطفى كامل', nid: '29912250108901', phone: '01288990011', city: 'منيا القمح',
           address: 'شارع بورسعيد، منيا القمح', job: 'بائعة', employer: 'محل ملابس', income: 4000 },
         guarantor: null,
         docs: [{ kind: 'بطاقة (وش وضهر)', name: 'id.jpg' }],
-        decision: { by: 'أ. إبراهيم (مدير)', at: day(9), reason: 'إثبات الدخل مش واضح + مفيش ضامن' }
+        decision: { by: 'محمد جمال (مدير)', at: day(9), reason: 'إثبات الدخل مش واضح + مفيش ضامن' }
       })
     ];
 
@@ -162,7 +162,7 @@
     decide: function (id, approve, reason, by) {
       var o = API.order(id); if (!o) return null;
       o.status = approve ? 'approved' : 'rejected';
-      o.decision = { by: by || 'أ. إبراهيم (مدير)', at: U.todayISO(), reason: reason || '' };
+      o.decision = { by: by || 'محمد جمال (مدير)', at: U.todayISO(), reason: reason || '' };
       if (approve) {
         o.approvedAt = o.decision.at;
         o.installments = C.schedule(o.approvedAt, o.plan);

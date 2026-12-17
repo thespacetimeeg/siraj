@@ -1,4 +1,4 @@
-/* سراج — واجهة العميل */
+/* أولاد رحيل — واجهة العميل */
 (function (w) {
   'use strict';
   var U = w.U, DB = w.DB, C = w.CALC;
@@ -647,6 +647,8 @@
       '<div class="sechead"><h2 class="h2">تواصل معانا</h2></div>' +
       '<div class="card pad">' +
       '<div class="lrow"><span class="ic">' + U.ic('phone') + '</span><span class="grow"><b>' + U.ar(s.phone) + '</b><span>اتصال</span></span></div>' +
+      '<a class="lrow" style="text-decoration:none;color:inherit" target="_blank" rel="noopener" href="https://wa.me/' + U.esc(s.whatsapp) + '">' +
+      '<span class="ic">' + U.ic('phone') + '</span><span class="grow"><b>واتساب</b><span>' + U.ar(s.whatsapp) + '</span></span></a>' +
       '<div class="lrow"><span class="ic">' + U.ic('grid') + '</span><span class="grow"><b>' + U.esc(s.address) + '</b><span>' + U.esc(s.hours) + '</span></span></div>' +
       '</div>' +
 
@@ -682,7 +684,7 @@
           App.go('#/');
           return;
         }
-        DB.setSession({ role: role, name: role === 'manager' ? 'أ. إبراهيم (مدير)' : 'أ. سعيد (موظف)' });
+        DB.setSession({ role: role, name: role === 'manager' ? 'محمد جمال (مدير)' : 'أ. سعيد (موظف)' });
         App.go('#/admin');
       });
     });

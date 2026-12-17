@@ -1,4 +1,4 @@
-/* سراج — واجهة المحل (موظف / مدير) */
+/* أولاد رحيل — واجهة المحل (موظف / مدير) */
 (function (w) {
   'use strict';
   var U = w.U, DB = w.DB, C = w.CALC, CUST = w.CUST;
