@@ -157,9 +157,10 @@
       '<div><dt>المقدم</dt><b>' + U.egp(o.plan.down) + ' (' + U.ar(o.plan.downPct) + '٪)</b></div>' +
       '<div><dt>المبلغ الممول</dt><b>' + U.egp(o.plan.financed) + '</b></div>' +
       '<div><dt>ربح البيع (' + U.ar(o.plan.rate) + '٪)</dt><b>' + U.egp(o.plan.profit) + '</b></div>' +
+      '<div><dt>المطلوب تقسيطه</dt><b>' + U.egp(o.plan.payable) + '</b></div>' +
       '<div><dt>عدد الأقساط</dt><b>' + U.ar(o.plan.months) + ' شهر</b></div>' +
       '<div class="total"><dt>إجمالي سعر البيع</dt><b>' + U.egp(o.plan.total) + '</b></div>' +
-      '<div class="total"><dt>القسط الشهري</dt><b>' + U.egp(o.plan.monthly) + '</b></div></div>' +
+      '<div class="total"><dt>القسط الشهري</dt><b>' + U.egp(o.plan.monthly) + (o.plan.lastAmount !== o.plan.monthly ? ' <span class="tiny muted">(الأخير ' + U.egp(o.plan.lastAmount) + ')</span>' : '') + '</b></div></div>' +
       '</div>' +
 
       '<div class="sechead"><h2 class="h2">المستندات والضامن</h2></div>' +
@@ -181,7 +182,7 @@
       html += '<div class="banner">' + U.ic('alert') + '<p>مرفوض' + (o.decision && o.decision.reason ? ': ' + U.esc(o.decision.reason) : '') + '</p></div>' +
         '<button class="btn ghost" id="approve">رجّع الطلب للمراجعة</button>';
     } else {
-      html += '<div class="sechead"><h2 class="h2">جدول الأقساط</h2><span class="tiny muted">اتدفع ' + U.egp(st.paid) + ' من ' + U.egp(o.plan.total) + '</span></div>' +
+      html += '<div class="sechead"><h2 class="h2">جدول الأقساط</h2><span class="tiny muted">اتدفع ' + U.egp(st.paid) + ' من ' + U.egp(st.payable) + '</span></div>' +
         '<div class="card pad"><table class="tbl"><thead><tr><th>#</th><th>الاستحقاق</th><th>المبلغ</th><th>الحالة</th><th></th></tr></thead><tbody>' +
         o.installments.map(function (it) {
           var late = isLate(it);
@@ -359,7 +360,7 @@
           '<div class="between"><div><b class="b" style="font-size:13.5px">' + U.esc(o.item.name) + '</b>' +
           '<div class="tiny muted mono">' + o.code + ' · ' + U.dm(o.createdAt) + '</div></div>' + pill(o.status) + '</div>' +
           '<div class="hr"></div><div class="between"><span class="tiny muted">' + U.egp(o.plan.monthly) + ' × ' + U.ar(o.plan.months) + '</span>' +
-          '<span class="tiny">اتدفع ' + U.egp(st.paid) + ' / ' + U.egp(o.plan.total) + '</span></div></div>';
+          '<span class="tiny">اتدفع ' + U.egp(st.paid) + ' / ' + U.egp(st.payable) + '</span></div></div>';
       }).join('') + '</div>';
     App.shell('admin', '#/admin/customers', html, { back: '#/admin/customers' });
     CUST.bindGo();

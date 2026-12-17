@@ -182,13 +182,16 @@
 
     function calcBox() {
       var pl = C.plan(p.price, calcState.downPct, calcState.months);
+      var note = C.lastNote(pl);
       return '<div class="calc-out">' +
         '<div class="wide"><span>القسط الشهري</span><b>' + U.egp(pl.monthly) + '</b></div>' +
         '<div><span>المقدم</span><b>' + U.egp(pl.down) + '</b></div>' +
-        '<div><span>عدد الأقساط</span><b>' + U.ar(pl.months) + ' شهر</b></div>' +
+        '<div><span>المطلوب تقسيطه</span><b>' + U.egp(pl.payable) + '</b></div>' +
         '<div><span>ربح البيع (مرابحة)</span><b>' + U.egp(pl.profit) + '</b></div>' +
-        '<div><span>إجمالي سعر البيع</span><b>' + U.egp(pl.total) + '</b></div>' +
-        '</div>';
+        '<div><span>عدد الأقساط</span><b>' + U.ar(pl.months) + ' شهر</b></div>' +
+        '<div class="wide"><span>إجمالي سعر البيع</span><b>' + U.egp(pl.total) + '</b></div>' +
+        '</div>' +
+        '<div class="tiny muted" style="margin-top:7px;line-height:1.6">مجموع الأقساط + المقدم = إجمالي سعر البيع.' + (note ? ' ' + note + ' (فرق التقريب).' : '') + '</div>';
     }
 
     var downPcts = [10, 20, 30, 40];
@@ -546,13 +549,15 @@
           '<div class="tiny muted mono">' + o.code + '</div></div>' +
           (st.overdue ? '<span class="pill bad">متأخر ' + U.ar(st.overdue) + '</span>' : '<span class="pill ok">منتظم</span>') + '</div>' +
           '<div class="calc-out" style="margin-top:10px">' +
+          '<div class="wide"><span>القسط الجاي</span><b>' +
+          (st.next ? U.dm(st.next.due) + ' · ' + U.egp(st.next.amount) : 'خلصت') + '</b></div>' +
           '<div><span>القسط الشهري</span><b>' + U.egp(o.plan.monthly) + '</b></div>' +
           '<div><span>المتبقي</span><b>' + U.egp(st.remaining) + '</b></div>' +
-          '<div class="wide" style="background:var(--deep-soft)"><span>القسط الجاي</span><b>' +
-          (st.next ? U.dm(st.next.due) + ' · ' + U.egp(st.next.amount) : 'خلصت') + '</b></div></div>' +
+          '<div><span>إجمالي سعر البيع</span><b>' + U.egp(o.plan.total) + '</b></div>' +
+          '<div><span>المقدم</span><b>' + U.egp(o.plan.down) + '</b></div></div>' +
           '<div style="height:8px;border-radius:99px;background:#EFEBE0;overflow:hidden;margin:12px 0 4px">' +
           '<i style="display:block;height:100%;width:' + st.progress + '%;background:linear-gradient(90deg,var(--deep),#1C7A6B)"></i></div>' +
-          '<div class="tiny muted">اتدفع ' + U.egp(st.paid) + ' من ' + U.egp(o.plan.total) + ' · ' + U.ar(st.paidCount) + '/' + U.ar(st.count) + ' قسط</div>' +
+          '<div class="tiny muted">اتدفع ' + U.egp(st.paid) + ' من ' + U.egp(st.payable) + ' · ' + U.ar(st.paidCount) + '/' + U.ar(st.count) + ' قسط</div>' +
           '<div class="hr"></div>' +
           '<table class="tbl"><thead><tr><th>#</th><th>الاستحقاق</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>' +
           o.installments.map(function (it) {

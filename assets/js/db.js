@@ -2,7 +2,7 @@
 (function (w) {
   'use strict';
   var U = w.U, S = w.SIRAJ, C = w.CALC;
-  var KEY = 'siraj_db_v1';
+  var KEY = 'siraj_db_v2';
   var db = null;
 
   function uid(p) { return (p || 'id') + '-' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-3); }
@@ -15,7 +15,7 @@
     var p = C.plan(o.price, o.downPct, o.months);
     var created = o.created || U.todayISO();
     var st = o.status || 'new';
-    var inst = (st === 'approved') ? C.schedule(o.approvedAt || created, p.months, p.monthly) : [];
+    var inst = (st === 'approved') ? C.schedule(o.approvedAt || created, p) : [];
     if (inst.length && o.paidCount) {
       for (var i = 0; i < o.paidCount && i < inst.length; i++) {
         inst[i].paidAt = U.addMonths(inst[i].due, 0);
@@ -155,7 +155,7 @@
       o.decision = { by: by || 'أ. إبراهيم (مدير)', at: U.todayISO(), reason: reason || '' };
       if (approve) {
         o.approvedAt = o.decision.at;
-        o.installments = C.schedule(o.approvedAt, o.plan.months, o.plan.monthly);
+        o.installments = C.schedule(o.approvedAt, o.plan);
         API.notify({ to: 'customer', phone: o.customer.phone, title: 'تمت الموافقة على طلبك',
           body: 'اتوافق على طلب ' + o.code + '. قسطك الشهري ' + U.egp(o.plan.monthly) + ' وبيبدأ ' + U.d(o.installments[0].due) + '.' });
       } else {
