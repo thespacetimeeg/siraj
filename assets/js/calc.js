@@ -80,6 +80,35 @@
     return Math.round(monthly / income * 100);
   }
 
+  /* فحص ظاهر: مجموع الأقساط + المقدم لازم يساوي إجمالي سعر البيع بالقرش */
+  function verify(p) {
+    if (!p) return { ok: false, sum: 0, total: 0, withDown: 0 };
+    var sum = (+p.monthly) * (+p.months - 1) + (+p.lastAmount);
+    var withDown = sum + (+p.down);
+    return { ok: withDown === (+p.total), sum: sum, total: +p.total, withDown: withDown };
+  }
+
+  /* نفس الفحص على الأقساط المسجلة فعلاً في الطلب */
+  function verifyOrder(o) {
+    var p = (o && o.plan) || {};
+    var inst = (o && o.installments) || [];
+    if (!inst.length) return verify(p);
+    var sum = 0;
+    inst.forEach(function (i) { sum += (+i.amount); });
+    var withDown = sum + (+p.down);
+    return { ok: withDown === (+p.total), sum: sum, total: +p.total, withDown: withDown };
+  }
+
+  /* سطر الفحص اللي بيظهر تحت الحاسبة وفي الطلب وفي أقساطي */
+  function checkLine(p, v) {
+    v = v || verify(p);
+    var gap = Math.abs(v.withDown - v.total);
+    return '<div class="chk ' + (v.ok ? 'ok' : 'bad') + '">' + U.ic(v.ok ? 'check' : 'alert') +
+      '<span>مجموع الأقساط (' + U.egp(v.sum) + ') + المقدم (' + U.egp((p || {}).down) + ') = ' + U.egp(v.withDown) +
+      ' · إجمالي سعر البيع ' + U.egp(v.total) +
+      (v.ok ? ' · مطابق' : ' · فيه فرق ' + U.egp(gap)) + '</span></div>';
+  }
+
   /* ملاحظة القسط الأخير لو مختلف عن باقي الأقساط */
   function lastNote(p) {
     if (!p || !p.months || p.months < 2) return '';
@@ -87,5 +116,6 @@
     return 'القسط الأخير ' + U.egp(p.lastAmount);
   }
 
-  w.CALC = { plan: plan, schedule: schedule, orderStats: orderStats, incomeShare: incomeShare, lastNote: lastNote };
+  w.CALC = { plan: plan, schedule: schedule, orderStats: orderStats, incomeShare: incomeShare,
+    lastNote: lastNote, verify: verify, verifyOrder: verifyOrder, checkLine: checkLine };
 })(window);

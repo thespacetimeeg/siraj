@@ -238,6 +238,10 @@ select{background-image:none}
 .calc-out b{display:block;font-size:15px;font-weight:800;color:var(--deep);line-height:1.35}
 .calc-out .wide{grid-column:1 / -1;background:var(--brass-soft)}
 .calc-out .wide b{color:var(--brass-2);font-size:19px}
+.chk{display:flex;gap:6px;align-items:flex-start;border-radius:12px;padding:8px 10px;margin-top:8px;font-size:10.5px;font-weight:700;line-height:1.6}
+.chk svg{width:14px;height:14px;flex:none;margin-top:1px}
+.chk.ok{background:#E9F4EF;color:#1B6B4B}
+.chk.bad{background:#FDECEC;color:#B3261E}
 .assume{display:block;font-size:9.5px;font-weight:700;color:#7B8A85;margin-top:2px}
 .note{display:flex;gap:8px;background:#fff;border:1px dashed var(--brass);border-radius:13px;padding:10px 11px;margin-top:12px}
 .note svg{width:18px;height:18px;color:var(--brass-2);flex:none;margin-top:2px}

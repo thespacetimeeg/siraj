@@ -192,7 +192,8 @@
         '<div><span>عدد الأقساط</span><b>' + U.ar(pl.months) + ' شهر</b></div>' +
         '<div class="wide"><span>إجمالي سعر البيع</span><b>' + U.egp(pl.total) + '</b></div>' +
         '</div>' +
-        '<div class="tiny muted" style="margin-top:7px;line-height:1.6">مجموع الأقساط + المقدم = إجمالي سعر البيع.' + (note ? ' ' + note + ' (فرق التقريب).' : '') + '</div>';
+        C.checkLine(pl) +
+        '<div class="tiny muted" style="margin-top:6px;line-height:1.6">' + (note ? note + ' (فرق التقريب في القسط الأخير).' : 'كل الأقساط متساوية.') + '</div>';
     }
 
     var downPcts = [10, 20, 30, 40];
@@ -558,6 +559,7 @@
           '<div><span>المقدم</span><b>' + U.egp(o.plan.down) + '</b></div></div>' +
           '<div style="height:8px;border-radius:99px;background:#EFEBE0;overflow:hidden;margin:12px 0 4px">' +
           '<i style="display:block;height:100%;width:' + st.progress + '%;background:linear-gradient(90deg,var(--deep),#1C7A6B)"></i></div>' +
+          C.checkLine(o.plan, C.verifyOrder(o)) +
           '<div class="tiny muted">اتدفع ' + U.egp(st.paid) + ' من ' + U.egp(st.payable) + ' · ' + U.ar(st.paidCount) + '/' + U.ar(st.count) + ' قسط</div>' +
           '<div class="hr"></div>' +
           '<table class="tbl"><thead><tr><th>#</th><th>الاستحقاق</th><th>المبلغ</th><th>الحالة</th></tr></thead><tbody>' +

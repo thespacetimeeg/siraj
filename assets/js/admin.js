@@ -161,6 +161,7 @@
       '<div><dt>عدد الأقساط</dt><b>' + U.ar(o.plan.months) + ' شهر</b></div>' +
       '<div class="total"><dt>إجمالي سعر البيع</dt><b>' + U.egp(o.plan.total) + '</b></div>' +
       '<div class="total"><dt>القسط الشهري</dt><b>' + U.egp(o.plan.monthly) + (o.plan.lastAmount !== o.plan.monthly ? ' <span class="tiny muted">(الأخير ' + U.egp(o.plan.lastAmount) + ')</span>' : '') + '</b></div></div>' +
+      C.checkLine(o.plan, C.verifyOrder(o)) +
       '</div>' +
 
       '<div class="sechead"><h2 class="h2">المستندات والضامن</h2></div>' +
