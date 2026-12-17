@@ -27,7 +27,8 @@
       '<div class="body"><b>' + U.esc(p.name) + '</b>' +
       '<span class="br">' + U.esc(p.brand) + '</span>' +
       '<span class="cash">كاش ' + U.egp(p.price) + '</span>' +
-      '<span class="mo">' + U.egp(m.monthly) + '<span> / شهر</span></span></div></div>';
+      '<span class="mo">' + U.egp(m.monthly) + '<span> / شهر</span></span>' +
+      '<span class="assume">' + U.ar(m.months) + ' شهر · مقدم ' + U.ar(m.downPct) + '٪</span></div></div>';
   }
 
   function prow(p) {
@@ -36,7 +37,7 @@
       '<div class="art">' + U.artSVG(p.art, p.tone) + '</div>' +
       '<div class="grow"><b>' + U.esc(p.name) + '</b>' +
       '<span class="tiny muted">' + U.esc(p.brand) + ' · كاش ' + U.egp(p.price) + '</span>' +
-      '<div class="mo">' + U.egp(m.monthly) + ' <span class="tiny muted">/ شهر</span></div></div>' +
+      '<div class="mo">' + U.egp(m.monthly) + ' <span class="tiny muted">/ شهر</span> <span class="tiny muted">· ' + U.ar(m.months) + ' شهر · مقدم ' + U.ar(m.downPct) + '٪</span></div></div>' +
       '<span class="muted">' + U.ic('chev') + '</span></div>';
   }
 
@@ -178,7 +179,7 @@
   function product(id) {
     var p = prod(id);
     if (!p) { App.go('#/'); return; }
-    calcState = { downPct: Math.max(S().minDownPct, 20), months: 12 };
+    calcState = { downPct: S().minDownPct, months: 12 };
 
     function calcBox() {
       var pl = C.plan(p.price, calcState.downPct, calcState.months);
