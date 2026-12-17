@@ -145,7 +145,7 @@
       '<div><dt>المدينة</dt><b>' + U.esc(c.city) + '</b></div>' +
       '<div><dt>العنوان</dt><b style="max-width:60%">' + U.esc(c.address) + '</b></div>' +
       '<div><dt>الدخل الشهري</dt><b>' + U.egp(c.income) + '</b></div>' +
-      '<div><dt>القسط من الدخل</dt><b>' + U.ar(C.incomeShare(o.plan.monthly, c.income)) + '٪</b></div>' +
+      '<div><dt>إجمالي الأقساط من الدخل</dt><b>' + U.ar(C.incomeShare(o.plan.monthly + DB.monthlyLoad(c.phone, o.id), c.income)) + '٪</b></div>' +
       '</div></div>' +
 
       '<div class="sechead"><h2 class="h2">الطلب</h2></div>' +

@@ -20,7 +20,7 @@
   function mo(p) { return C.plan(p.price, 20, 12).monthly; }
 
   function pcard(p) {
-    var m = C.plan(p.price, S().minDownPct, 12);
+    var m = C.plan(p.price, S().defaultDownPct || 20, S().defaultMonths || 12);
     return '<div class="pcard" data-go="#/p/' + p.id + '">' +
       '<div class="art">' + U.artSVG(p.art, p.tone) +
       (p.stock <= 3 ? '<span class="pill warn badge">آخر ' + U.ar(p.stock) + ' قطع</span>' : '') + '</div>' +
@@ -32,7 +32,7 @@
   }
 
   function prow(p) {
-    var m = C.plan(p.price, S().minDownPct, 12);
+    var m = C.plan(p.price, S().defaultDownPct || 20, S().defaultMonths || 12);
     return '<div class="prow" data-go="#/p/' + p.id + '">' +
       '<div class="art">' + U.artSVG(p.art, p.tone) + '</div>' +
       '<div class="grow"><b>' + U.esc(p.name) + '</b>' +
@@ -179,7 +179,7 @@
   function product(id) {
     var p = prod(id);
     if (!p) { App.go('#/'); return; }
-    calcState = { downPct: S().minDownPct, months: 12 };
+    calcState = { downPct: S().defaultDownPct || 20, months: S().defaultMonths || 12 };
 
     function calcBox() {
       var pl = C.plan(p.price, calcState.downPct, calcState.months);
@@ -336,7 +336,8 @@
         '<button class="btn" id="next2">التالي: مراجعة</button></div>';
     } else {
       var pl = C.plan(p.price, calcState.downPct, calcState.months);
-      var share = C.incomeShare(pl.monthly, +st.income || 0);
+      var load3 = DB.monthlyLoad(st.phone, null);
+      var share = C.incomeShare(pl.monthly + load3, +st.income || 0);
       body = '<h1 class="h1" style="font-size:19px">مراجعة الطلب</h1><p class="sub" style="margin-bottom:12px">اتأكد من الأرقام قبل الإرسال.</p>' +
         '<div class="card pad" style="margin-bottom:10px"><b class="b">المنتج</b>' +
         '<div class="summary" style="margin-top:8px">' +
@@ -353,7 +354,7 @@
         '<div><dt>الموبايل</dt><b>' + U.ar(st.phone || '—') + '</b></div>' +
         '<div><dt>المدينة</dt><b>' + U.esc(st.city || '—') + '</b></div>' +
         '<div><dt>الدخل الشهري</dt><b>' + U.egp(+st.income || 0) + '</b></div>' +
-        '<div><dt>القسط من الدخل</dt><b>' + U.ar(share) + '٪</b></div>' +
+        '<div><dt>إجمالي الأقساط من الدخل</dt><b>' + U.ar(share) + '٪</b></div>' +
         '<div><dt>المستندات</dt><b>' + U.ar(Object.keys(st.docs).length) + ' ملف</b></div>' +
         '</div></div>' +
         (share > S().maxIncomeShare ? '<div class="banner">' + U.ic('alert') + '<p>القسط بياخد ' + U.ar(share) + '٪ من دخلك، والحد اللي بنشتغل بيه ' + U.ar(S().maxIncomeShare) + '٪. الطلب ممكن يترفض، أو نظبطه بمقدم أعلى.</p></div>' : '') +
@@ -374,10 +375,10 @@
         var v = +inc.value || 0;
         if (!v) { note.innerHTML = ''; return; }
         var pl = C.plan(p.price, calcState.downPct, calcState.months);
-        var share = C.incomeShare(pl.monthly, v);
-        note.innerHTML = share > S().maxIncomeShare
-          ? '<div class="hint" style="color:var(--bad)">القسط (' + U.egp(pl.monthly) + ') = ' + U.ar(share) + '٪ من دخلك. الحد الأقصى ' + U.ar(S().maxIncomeShare) + '٪.</div>'
-          : '<div class="hint" style="color:var(--ok)">القسط (' + U.egp(pl.monthly) + ') = ' + U.ar(share) + '٪ من دخلك. تمام.</div>';
+        var ph = (U.qs('#f_phone') && U.qs('#f_phone').value || '').replace(/\D/g, '');
+        var load = ph ? DB.monthlyLoad(ph, null) : 0;
+        var share = C.incomeShare(pl.monthly + load, v);
+        note.innerHTML = '<div class="hint" style="color:' + (share > S().maxIncomeShare ? 'var(--bad)' : 'var(--ok)') + '">إجمالي أقساطك الشهرية (' + U.egp(pl.monthly + load) + ')' + (load ? ' منها ' + U.egp(load) + ' أقساط قائمة' : '') + ' = ' + U.ar(share) + '٪ من دخلك. الحد الأقصى ' + U.ar(S().maxIncomeShare) + '٪.</div>';
       }
       inc.addEventListener('input', checkIncome);
       checkIncome();

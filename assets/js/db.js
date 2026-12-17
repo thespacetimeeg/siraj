@@ -133,6 +133,15 @@
   var API = {
     get: get, save: save, load: load,
     ready: function () { return !!db; },
+    /* مجموع الأقساط الشهرية القائمة على نفس الموبايل (غير الطلب المستثنى) */
+    monthlyLoad: function (phone, excludeId) {
+      var sum = 0;
+      get().orders.forEach(function (o) {
+        if (o.status !== 'approved' || !o.customer || o.customer.phone !== phone || o.id === excludeId) return;
+        sum += (o.plan && o.plan.monthly) || 0;
+      });
+      return sum;
+    },
     settings: function () { return get().settings; },
     products: function () { return get().products; },
     product: function (id) { return get().products.filter(function (p) { return p.id === id; })[0]; },

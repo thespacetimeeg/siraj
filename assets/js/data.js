@@ -23,6 +23,8 @@ window.SIRAJ.SETTINGS = {
     { months: 24, rate: 36 },
     { months: 36, rate: 54 }
   ],
+  defaultDownPct: 20,
+  defaultMonths: 12,
   minDownPct: 10,
   maxDownPct: 60,
   maxIncomeShare: 50,
