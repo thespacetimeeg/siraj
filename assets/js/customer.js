@@ -193,7 +193,7 @@
 
     var downPcts = [10, 20, 30, 40];
     var html = '<div class="wrap" style="padding-top:14px">' +
-      '<div class="card" style="overflow:hidden;margin-bottom:14px"><div style="background:#F1EEE6">' + U.artSVG(p.art, p.tone) + '</div></div>' +
+      '<div class="card" style="overflow:hidden;margin-bottom:14px"><div style="background:#F1EEE6;aspect-ratio:4/3;overflow:hidden">' + U.artSVG(p.art, p.tone) + '</div></div>' +
       '<div class="between" style="align-items:flex-start">' +
       '<div class="grow"><h1 class="h1" style="font-size:19px">' + U.esc(p.name) + '</h1>' +
       '<p class="sub">' + U.esc(p.brand) + ' · ' + (p.stock > 0 ? 'متوفر (' + U.ar(p.stock) + ')' : 'خلص') + '</p></div>' +
@@ -549,7 +549,7 @@
           '<div><span>القسط الشهري</span><b>' + U.egp(o.plan.monthly) + '</b></div>' +
           '<div><span>المتبقي</span><b>' + U.egp(st.remaining) + '</b></div>' +
           '<div class="wide" style="background:var(--deep-soft)"><span>القسط الجاي</span><b>' +
-          (st.next ? U.dm(st.next.due) + ' · ' + U.egp(st.next.amount) : 'خلصت 🎉') + '</b></div></div>' +
+          (st.next ? U.dm(st.next.due) + ' · ' + U.egp(st.next.amount) : 'خلصت') + '</b></div></div>' +
           '<div style="height:8px;border-radius:99px;background:#EFEBE0;overflow:hidden;margin:12px 0 4px">' +
           '<i style="display:block;height:100%;width:' + st.progress + '%;background:linear-gradient(90deg,var(--deep),#1C7A6B)"></i></div>' +
           '<div class="tiny muted">اتدفع ' + U.egp(st.paid) + ' من ' + U.egp(o.plan.total) + ' · ' + U.ar(st.paidCount) + '/' + U.ar(st.count) + ' قسط</div>' +
